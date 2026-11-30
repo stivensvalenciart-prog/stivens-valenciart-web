@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Academia · Stivens Valenciart</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/emblema-a.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cursos de diseño de tatuajes de Stivens Valenciart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* VOICE  ocasión sobria: la casa de todos los cursos de Stivens.
+   IDEA   la misma mesa del tatuador que la landing, ahora como estante de cursos.
+   PICTURE la vitrina: filas de portadas, con el curso comprado, los gratis y los que se desbloquean.
+   COLOUR tinta #0c0b0e, carbón #141217, hueso #ede7df, stencil #a38cf7 (maqueta de Juan).
+   TYPE   Bodoni Moda + Manrope + IBM Plex Mono.
+   LAYOUT tres pantallas en pestañas: catálogo público, vitrina por dentro, bienvenida. */
+.pestanas { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 22; background: var(--carbon); border-bottom: 1px solid var(--linea); }
+.pestanas .envoltura { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; }
+.pestanas a { flex: none; text-decoration: none; font: 600 14px/1 var(--f-texto); color: var(--ceniza); padding: 11px 14px; border: 1px solid transparent; border-radius: 2px; }
+.pestanas a[aria-current="page"] { color: var(--tinta); background: var(--hueso); }
+.pestanas small { display: block; font: 500 10.5px/1.3 var(--f-mono); color: inherit; opacity: .75; margin-top: 4px; letter-spacing: .04em; }
+.vista[hidden] { display: none !important; }
+.explica { font: 400 13px/1.5 var(--f-mono); color: var(--ceniza); border-left: 1px dashed var(--stencil); padding: 4px 0 4px 14px; max-width: 78ch; }
+
+/* Catálogo */
+.cat-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.cat-hero h1 { font-size: clamp(38px, 5vw, 68px); line-height: .98; letter-spacing: -.02em; }
+.cat-hero h1 span { display: block; font-style: italic; color: var(--stencil); }
+.cat-hero img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+@media (max-width: 860px) { .cat-hero { grid-template-columns: 1fr; } .cat-hero figure { order: -1; max-width: 440px; } }
+.cursos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.curso { border: 1px solid var(--linea); background: var(--grafito); display: grid; grid-template-rows: auto 1fr; }
+.curso .tapa { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--carbon); }
+.curso .tapa img { width: 100%; height: 100%; object-fit: cover; }
+.curso .tapa .chip { position: absolute; left: 12px; top: 12px; }
+.curso .cuerpo { padding: 18px; display: grid; gap: 10px; align-content: start; }
+.curso h3 { font-size: 22px; }
+.curso p { font-size: 14.5px; color: var(--ceniza); }
+.curso .pie-curso { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.curso .precio { font: 500 24px/1 var(--f-display); white-space: nowrap; }
+.curso--vacio .tapa { display: grid; place-items: center; border-bottom: 1px dashed var(--linea); }
+.curso--vacio .tapa span { font: 400 46px/1 var(--f-display); color: var(--linea); }
+.chip { font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; background: rgba(12,11,14,.82); color: var(--hueso); border: 1px solid var(--linea); }
+.chip--gratis { color: var(--tinta); background: var(--stencil); border-color: var(--stencil); }
+.chip--tuyo { color: var(--tinta); background: var(--hueso); border-color: var(--hueso); }
+@media (max-width: 900px) { .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cursos { grid-template-columns: 1fr; } }
+.gratis-banda { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.gratis-banda img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: brightness(.8); }
+@media (max-width: 760px) { .gratis-banda { grid-template-columns: 1fr; } }
+
+/* Vitrina (simulación del Área de Miembros) */
+.club { background: #09080b; }
+.club-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--linea); }
+.club-top .usuario { width: 34px; height: 34px; border-radius: 50%; background: var(--grafito); border: 1px solid var(--linea); display: grid; place-items: center; font: 600 13px/1 var(--f-texto); color: var(--ceniza); }
+.club-banner { position: relative; margin-top: 18px; }
+.club-banner img { width: 100%; aspect-ratio: 1920 / 800; object-fit: cover; }
+.club-banner .texto { position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(16px, 4vw, 44px); max-width: 30ch; display: grid; gap: 12px; }
+.club-banner h2 { font-size: clamp(26px, 4vw, 52px); text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+@media (max-width: 600px) { .club-banner img { aspect-ratio: 720 / 960; object-position: 30% 50%; } }
+.fila { margin-top: clamp(28px, 4vw, 44px); display: grid; gap: 14px; }
+.fila-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.fila-cabeza h3 { font: 700 18px/1.2 var(--f-texto); letter-spacing: 0; }
+.carril { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 300px); gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+.carril > * { scroll-snap-align: start; }
+.carril .curso h3 { font-size: 19px; }
+.progreso { height: 4px; background: var(--linea); }
+.progreso i { display: block; height: 100%; background: var(--stencil); }
+.candado { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(9,8,11,.45); }
+.candado svg { width: 34px; height: 34px; stroke: var(--hueso); fill: none; stroke-width: 1.5; }
+
+/* Bienvenida */
+.bienvenida { max-width: 880px; margin-inline: auto; display: grid; gap: 28px; }
+.bienvenida h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1; }
+.bienvenida h1 span { font-style: italic; color: var(--stencil); }
+.pasos-b { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
+.pasos-b li { padding: 20px 18px 0 0; display: grid; gap: 8px; align-content: start; }
+.pasos-b li + li { padding-left: 18px; border-left: 1px solid var(--linea); }
+.pasos-b b { font: 500 12px/1 var(--f-mono); color: var(--stencil); letter-spacing: .1em; }
+.pasos-b h3 { font-size: 23px; }
+.pasos-b p { font-size: 15px; color: var(--ceniza); }
+@media (max-width: 700px) { .pasos-b { grid-template-columns: 1fr; } .pasos-b li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); margin-top: 18px; } }
+.estados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.estado { border: 1px solid var(--linea); padding: 16px; display: grid; gap: 6px; background: var(--grafito); }
+.estado small { font: 500 11px/1.3 var(--f-mono); color: var(--stencil); letter-spacing: .08em; text-transform: uppercase; }
+.estado p { font-size: 14px; color: var(--ceniza); }
+@media (max-width: 700px) { .estados { grid-template-columns: 1fr; } }
+.cat-hero > *, .gratis-banda > *, .curso > *, .club-top > * { min-width: 0; }
+</style>
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#catalogo" aria-label="Stivens Valenciart, inicio"><img class="emb" src="img/emblema-a.png" alt=""><img src="img/nombre.png" alt="Stivens Valenciart"></a>
+    <a class="btn btn--chico btn--linea" href="index.html">Curso de mangas</a>
+  </div>
+</header>
+
+
+<main>
+  <!-- 1 · Catálogo público -->
+  <div>
+    <section class="portada" style="padding-block:clamp(32px,5vw,64px)">
+      <img class="emblema-fondo" src="img/emblema-a.png" alt="">
+      <div class="envoltura cat-hero">
+        <div class="portada-texto">
+          <p class="etiqueta">Academia</p>
+          <h1>Diseño de tatuajes <span>para tatuadores</span></h1>
+          <p class="lead">Cursos grabados de Stivens sobre cómo pensar y diseñar piezas grandes. Empieza con el contenido gratis y desbloquea el curso que necesites.</p>
+          <div class="acciones">
+            <a class="btn" href="#cursos-pub">Ver cursos</a>
+            <a class="btn btn--linea" href="#cursos-pub">Entrar gratis</a>
+          </div>
+        </div>
+        <figure style="margin:0"><img src="img/tatuando-ipad.jpg" alt="Stivens tatuando con el diseño en el iPad"></figure>
+      </div>
+    </section>
+
+    <section class="banda banda--carbon" id="cursos-pub" aria-labelledby="t-cursos">
+      <div class="envoltura">
+        <div class="cabeza-seccion">
+          <p class="etiqueta">Cursos</p>
+          <h2 id="t-cursos">Lo que puedes <em>aprender</em></h2>
+        </div>
+        <div class="cursos">
+          <article class="curso">
+            <div class="tapa"><img src="img/manga-procreate.jpg" alt="Manga diseñada en Procreate" style="object-position:50% 25%"><span class="chip">Disponible</span></div>
+            <div class="cuerpo">
+              <h3>Cómo diseñar una manga completa sin que parezca un collage</h3>
+              <p>6 módulos, caso práctico, workbook y checklist.</p>
+              <div class="pie-curso"><span class="precio">US$50</span><a class="btn btn--chico" href="index.html">Ver curso</a></div>
+              <p class="nota">Si ya lo compraste, aquí dice «Tuyo» y el botón es «Continuar». Precio tentativo.</p>
+            </div>
+          </article>
+          <article class="curso">
+            <div class="tapa"><img src="img/hero-charla.jpg" alt="Stivens dando una charla" style="object-position:50% 20%"><span class="chip chip--gratis">Gratis</span></div>
+            <div class="cuerpo">
+              <h3>Clases abiertas</h3>
+              <p>Contenido gratis para conocer cómo enseña Stivens. Pide registrarse con el correo.</p>
+              <div class="pie-curso"><span class="precio">Gratis</span><a class="btn btn--chico btn--linea" href="#">Registrarme</a></div>
+              <p><span class="pendiente">Contenido por elegir</span></p>
+            </div>
+          </article>
+          <article class="curso curso--vacio">
+            <div class="tapa"><span>02</span></div>
+            <div class="cuerpo">
+              <h3>Próximo curso</h3>
+              <p>Se desbloquea con un pago, sin salir de la academia.</p>
+              <p><span class="pendiente">Tema por definir</span></p>
+            </div>
+          </article>
+        </div>
+        <ol class="pasos-b" style="margin-top:clamp(36px,5vw,56px)">
+          <li><b>1</b><h3>Entra gratis</h3><p>Te registras con tu correo y ves las clases abiertas.</p></li>
+          <li><b>2</b><h3>Elige un curso</h3><p>Lo desbloqueas con un pago único, ahí mismo.</p></li>
+          <li><b>3</b><h3>Todo en un lugar</h3><p>Tus cursos y los nuevos quedan en tu academia.</p></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© 2026 Stivens Valenciart · academia, nombre provisional</span>
+    <span>Cursos y pagos en Hotmart</span>
+  </div>
+</footer>
+
+
+</body>
+</html>

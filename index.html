@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómo diseñar una manga completa · Stivens Valenciart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Curso online para tatuadores: aprende a convertir varias ideas en una sola composición coherente sobre el brazo.">
+<meta name="robots" content="noindex"><!-- quitar esta línea el día del lanzamiento -->
+<link rel="icon" href="img/emblema-a.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* VOICE  ocasión: página de venta de un curso para tatuadores, sobria y de autor.
+   IDEA   la mesa del tatuador (estética de Juan): hoja negra, fotos de piel a sangre, punteado de stencil violeta.
+   PICTURE el brazo: un esquema que se arrastra de «referencias pegadas» a «manga compuesta».
+   COLOUR tinta #0c0b0e, carbón #141217, hueso #ede7df, acento stencil #a38cf7 (de la maqueta de Juan).
+   TYPE   Bodoni Moda (títulos) + Manrope (texto) + IBM Plex Mono (etiquetas), las de la maqueta.
+   LAYOUT computador: título y video lado a lado; celular: título, video, botón, y barra fija con el precio. */
+.aviso-sup { background: var(--stencil); color: var(--tinta); font: 600 13.5px/1.35 var(--f-texto); text-align: center; padding: 9px max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px)); }
+.aviso-sup span { opacity: .75; font-weight: 500; }
+.portada h1 { font-size: clamp(40px, 5.6vw, 78px); line-height: 1; }
+.marco-hero { position: relative; border: 1px solid var(--linea); background: var(--grafito); padding: 10px; }
+.marco-hero video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.marco-hero .rotulo { position: absolute; left: 22px; top: 22px; background: rgba(12,11,14,.72); }
+.marco-hero figcaption { margin-top: 10px; font: 400 12px/1.4 var(--f-mono); color: var(--ceniza); }
+@media (min-width: 861px) { .portada .envoltura { grid-template-columns: 1fr 1.05fr; } }
+@media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } .marco-hero { order: 0; } }
+
+.problema { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+.problema h2 { font-size: clamp(32px, 4.2vw, 52px); }
+.dolores { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+.dolores li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--linea); font-size: 17px; }
+.dolores li::before { content: "×"; font: 500 26px/.9 var(--f-texto); color: var(--stencil); }
+@media (max-width: 860px) { .problema { grid-template-columns: 1fr; } }
+
+.demo { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.comparador { position: relative; aspect-ratio: 4 / 5; border: 1px solid var(--linea); background: var(--grafito); overflow: hidden; user-select: none; touch-action: pan-y; }
+.comparador svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capa-despues { clip-path: inset(0 0 0 var(--corte, 50%)); }
+.divisor { position: absolute; top: 0; bottom: 0; left: var(--corte, 50%); width: 0; border-left: 1px dashed var(--stencil); pointer-events: none; }
+.divisor::after { content: "⇆"; position: absolute; top: 50%; left: -21px; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%; background: var(--stencil); color: var(--tinta); display: grid; place-items: center; font: 700 18px/1 var(--f-texto); }
+.comparador input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.lado { position: absolute; top: 14px; font: 500 11.5px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; background: rgba(12,11,14,.8); padding: 6px 9px; pointer-events: none; }
+.lado--a { left: 14px; color: var(--ceniza); } .lado--b { right: 14px; color: var(--stencil); }
+.demo-texto { display: grid; gap: 20px; }
+.demo-texto h2 { font-size: clamp(30px, 3.6vw, 46px); }
+.dolores li { padding: 12px 0; font-size: 16px; }
+.demo-texto ul { margin: 0; padding-left: 18px; color: var(--ceniza); display: grid; gap: 8px; }
+@media (max-width: 860px) { .demo { grid-template-columns: 1fr; } .comparador { max-width: 520px; } }
+
+.antes-despues { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linea); }
+.antes-despues > div { padding: clamp(22px, 3.5vw, 40px); display: grid; gap: 14px; align-content: start; }
+.antes-despues > div + div { border-left: 1px dashed var(--stencil); background: var(--grafito); }
+.antes-despues ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.antes-despues > div:first-child ul { color: var(--ceniza); }
+.frase { margin-top: clamp(36px, 5vw, 56px); font: italic 400 clamp(26px, 3.4vw, 40px)/1.2 var(--f-display); max-width: 26ch; }
+@media (max-width: 760px) { .antes-despues { grid-template-columns: 1fr; } .antes-despues > div + div { border-left: 0; border-top: 1px dashed var(--stencil); } }
+
+.pasos--6 { grid-template-columns: repeat(6, 1fr); }
+.pasos--6 h3 { font-size: 21px; letter-spacing: .02em; }
+@media (max-width: 1000px) { .pasos--6 { grid-template-columns: repeat(3, 1fr); row-gap: 26px; } .pasos--6 li:nth-child(4) { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) { .pasos--6 { grid-template-columns: 1fr 1fr; } .pasos--6 li:nth-child(4) { padding-left: 18px; border-left: 1px solid var(--linea); } .pasos--6 li:nth-child(odd) { padding-left: 0; border-left: 0; } }
+
+.mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
+.mod { padding: 18px 18px 18px 0; display: grid; gap: 6px; border-bottom: 1px solid var(--linea); }
+.mod .num { font: 500 12px/1 var(--f-mono); color: var(--stencil); letter-spacing: .1em; }
+.mod h3 { font-size: 24px; }
+.mod p { font-size: 15px; color: var(--ceniza); }
+@media (max-width: 700px) { .mods { grid-template-columns: 1fr 1fr; } }
+.extras { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.extra { border: 1px solid var(--linea); padding: 20px; display: grid; gap: 8px; background: var(--grafito); }
+.extra h3 { font-size: 21px; }
+.extra p { font-size: 14.5px; color: var(--ceniza); }
+@media (max-width: 760px) { .mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
+.mod { padding: 18px 18px 18px 0; display: grid; gap: 6px; border-bottom: 1px solid var(--linea); }
+.mod .num { font: 500 12px/1 var(--f-mono); color: var(--stencil); letter-spacing: .1em; }
+.mod h3 { font-size: 24px; }
+.mod p { font-size: 15px; color: var(--ceniza); }
+@media (max-width: 700px) { .mods { grid-template-columns: 1fr 1fr; } }
+.extras { grid-template-columns: 1fr; } }
+
+.dentro { display: grid; grid-template-columns: 1.3fr .7fr; gap: 14px; }
+.dentro figure { margin: 0; position: relative; border: 1px solid var(--linea); background: var(--grafito); padding: 10px; }
+.dentro img { width: 100%; object-fit: cover; }
+.dentro .pendiente { position: absolute; left: 22px; top: 22px; background: rgba(12,11,14,.75); }
+.dentro figcaption { margin-top: 10px; font: 400 12px/1.4 var(--f-mono); color: var(--ceniza); }
+@media (max-width: 760px) { .dentro { grid-template-columns: 1fr; } }
+
+.noes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); }
+.noes div { padding: 22px 20px 22px 0; display: grid; gap: 8px; align-content: start; }
+.noes div + div { padding-left: 20px; border-left: 1px solid var(--linea); }
+.noes h3 { font-size: 22px; }
+.noes p { font-size: 15px; color: var(--ceniza); }
+@media (max-width: 760px) { .noes { grid-template-columns: 1fr; } .noes div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); } }
+
+.academia-puente { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; border: 1px dashed var(--stencil); padding: clamp(22px, 4vw, 44px); }
+.ruta { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: r; }
+.ruta li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linea); font-size: 15.5px; counter-increment: r; }
+.ruta li::before { content: counter(r); font: 500 13px/1.6 var(--f-mono); color: var(--stencil); }
+@media (max-width: 760px) { .academia-puente { grid-template-columns: 1fr; } }
+
+.barra-movil { display: none; }
+@media (max-width: 760px) {
+  .barra-movil { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; align-items: center; justify-content: space-between; gap: 12px;
+    background: color-mix(in srgb, var(--carbon) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--linea);
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .barra-movil b { font: 500 26px/1 var(--f-display); white-space: nowrap; }
+  .barra-movil small { display: block; font: 500 10.5px/1.3 var(--f-mono); color: var(--ceniza); letter-spacing: .06em; text-transform: uppercase; }
+  body { padding-bottom: 76px; }
+  .cabecera .btn { display: none; }
+}
+.problema > *, .demo > *, .antes-despues > *, .extras > *, .dentro > *, .noes > *, .academia-puente > * { min-width: 0; }
+.nota-maqueta { font: 400 12.5px/1.5 var(--f-mono); color: var(--ceniza); }
+
+.hero-foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #000; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.hero-foto .play { position: absolute; left: 50%; top: 52%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: var(--stencil); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(3,168,236,.2); }
+.hero-foto .play::before { content: ""; margin-left: 6px; border-left: 20px solid #04121b; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.foto-despues { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.proceso { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
+.proceso figure { margin: 0; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #000; }
+.proceso img, .proceso video { width: 100%; height: 100%; object-fit: cover; }
+.proceso figcaption, .obras figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,.85)); font: 700 11px/1.3 var(--f-texto); letter-spacing: .16em; text-transform: uppercase; }
+@media (max-width: 700px) { .proceso { grid-template-columns: 1fr 1fr; } }
+.obras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 30vw, 380px); gap: 10px; margin-top: clamp(40px, 6vw, 64px); }
+.obras figure { margin: 0; position: relative; overflow: hidden; background: #000; }
+.obras img { width: 100%; height: 100%; object-fit: cover; }
+.obras .o-alta { grid-row: span 2; }
+@media (max-width: 760px) { .obras { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; } }
+.oferta-fondo { position: relative; isolation: isolate; }
+.oferta-fondo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,9,12,.96) 35%, rgba(7,9,12,.75)), url("img/manga-negro.jpg") right center / cover; }
+.artista figure img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+
+.aviso-sup b { font-weight: 800; }
+.reloj-corto { font-variant-numeric: tabular-nums; font-weight: 800; opacity: 1 !important; }
+.cta-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
+.cta-linea span { font-size: 14px; color: var(--ceniza); }
+.cta-linea b { color: var(--hueso); font-size: 17px; }
+.monto .antes { font: italic 400 clamp(26px, 3vw, 36px)/1 var(--f-display); color: var(--ceniza); text-decoration-thickness: 2px; }
+.cuenta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; gap: 8px; }
+.cuenta div { background: rgba(3,168,236,.1); border: 1px solid rgba(3,168,236,.35); padding: 10px 6px; text-align: center; }
+.cuenta b { display: block; font: 400 clamp(26px, 3vw, 36px)/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.cuenta small { font: 700 10px/1.2 var(--f-texto); letter-spacing: .16em; text-transform: uppercase; color: var(--stencil); }
+.barra-movil small span { font-variant-numeric: tabular-nums; }
+.barra-movil small { white-space: nowrap; letter-spacing: .02em; }
+.barra-movil .btn { white-space: nowrap; padding-inline: 16px; }
+</style>
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+
+<div class="aviso-sup" data-promo>Oferta especial: <b>US$49</b> en lugar de US$80 · tu precio se mantiene por <span class="reloj-corto" data-reloj>--</span></div>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="Stivens Valenciart, inicio"><img class="emb" src="img/emblema-a.png" alt=""><img src="img/nombre.png" alt="Stivens Valenciart"></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#contenido">Contenido</a>
+      <a href="#oferta">Precio</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="academia.html">Academia</a>
+    </nav>
+    <a class="btn btn--chico" href="#oferta">Quiero el curso</a>
+  </div>
+</header>
+
+<main>
+  <!-- 2 · Hero -->
+  <section class="portada" id="inicio">
+    <img class="emblema-fondo" src="img/emblema-a.png" alt="">
+    <div class="envoltura">
+      <div class="portada-texto">
+        <p class="etiqueta">Curso online para tatuadores</p>
+        <h1>Cómo diseñar una manga completa <span class="linea2">sin que parezca un collage</span></h1>
+        <p class="lead">Aprende a convertir varias ideas en una sola composición coherente sobre el brazo.</p>
+        <div class="acciones">
+          <a class="btn" href="#oferta">Quiero el curso</a>
+          <a class="btn btn--linea" href="#contenido">Ver el contenido</a>
+        </div>
+        <div class="fichas"><div class="ficha"><small>Módulos</small><b>6 + caso</b></div><div class="ficha"><small>Clases</small><b>2–4 h</b></div><div class="ficha"><small>Acceso</small><b>De por vida</b></div></div>
+      </div>
+      <figure class="marco-hero" style="margin:0">
+        <div class="hero-foto"><img src="img/hero-charla.jpg" alt="Stivens dando una charla con micrófono frente a su logo"><span class="play" aria-hidden="true"></span></div>
+        <span class="pendiente rotulo">Aquí va tu video de venta</span>
+        <figcaption>Video de 4 a 7 minutos: gancho, historia, un paso del método y la oferta. Por grabar.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 · Demostración collage → composición -->
+  <section class="banda banda--carbon" id="demo" aria-labelledby="t-demo">
+    <div class="envoltura demo">
+      <div class="comparador" id="comparador">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="svg-antes"></svg>
+        <img class="capa-despues foto-despues" src="img/manga-procreate.jpg" alt="Manga completa diseñada por Stivens en Procreate sobre un brazo 3D">
+        <span class="divisor"></span>
+        <span class="lado lado--a">Referencias pegadas · esquema</span>
+        <span class="lado lado--b">Manga de Stivens</span>
+        <input type="range" id="corte" min="0" max="100" value="50" aria-label="Arrastra para comparar el antes y el después">
+      </div>
+      <div class="demo-texto">
+        <p class="etiqueta">El problema</p>
+        <h2 id="t-demo">Si tu manga parece cinco tatuajes pegados, no te falta técnica: <em>te falta composición.</em></h2>
+        <ul class="dolores">
+          <li>Todo tiene la misma importancia.</li>
+          <li>Metes demasiados elementos.</li>
+          <li>Se ve bien en plano, pero pierde lectura en el brazo.</li>
+          <li>Conectas todo con humo o fondos genéricos.</li>
+        </ul>
+        <p class="nota-maqueta">Arrastra la barra. A la derecha, una manga real de Stivens en Procreate. <span class="pendiente">Falta el antes real</span> las referencias sueltas con que empezó esa misma manga.</p>
+        <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span data-promo-linea>Precio especial <b>US$49</b> · <s>US$80</s> · quedan <span data-reloj>--</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Contenido -->
+  <section class="banda" id="contenido" aria-labelledby="t-contenido">
+    <div class="envoltura">
+      <div class="cabeza-seccion">
+        <p class="etiqueta">Contenido</p>
+        <h2 id="t-contenido">Un método en <em>6 pasos</em></h2>
+        <p class="lead">Concepto, cuerpo, estructura, flujo, lectura y refinamiento: un módulo por paso, en 2 a 4 horas de clases grabadas. <span class="pendiente">Duraciones por definir</span></p>
+      </div>
+      <div class="proceso">
+        <figure><video src="video/proceso.mp4" poster="img/proceso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stivens tatuando un rostro a color"></video><figcaption>En la piel</figcaption></figure>
+        <figure><img src="img/diseno-color.jpg" alt="Diseño a color en Procreate" loading="lazy"><figcaption>Diseño</figcaption></figure>
+        <figure><img src="img/tatuando-ipad.jpg" alt="Stivens tatuando con el diseño en el iPad" loading="lazy"><figcaption>Del iPad al brazo</figcaption></figure>
+        <figure><img src="img/tatuando-espalda.jpg" alt="Stivens tatuando una espalda en su estudio" loading="lazy"><figcaption>Piezas grandes</figcaption></figure>
+      </div>
+      <div class="mods" id="lista-modulos"></div>
+      <div class="extras">
+        <div class="extra"><span class="etiqueta">Incluido</span><h3>Caso práctico completo</h3><p>Una manga diseñada desde cero, paso a paso.</p></div>
+        <div class="extra"><span class="etiqueta">Incluido</span><h3>Workbook</h3><p>Plantilla de construcción para tu propia manga.</p></div>
+        <div class="extra"><span class="etiqueta">Incluido</span><h3>Checklist final</h3><p>Para revisar la manga antes de tatuarla.</p></div>
+      </div>
+      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span data-promo-linea>Precio especial <b>US$49</b> · <s>US$80</s> · quedan <span data-reloj>--</span></span></div>
+    </div>
+  </section>
+
+  <!-- 10 · Prueba -->
+  <section class="banda banda--carbon" id="artista" aria-labelledby="t-artista">
+    <div class="envoltura">
+      <div class="artista">
+        <figure>
+          <img src="img/estudio.jpg" alt="Stivens en un set de grabación con micrófono" loading="lazy">
+          <figcaption>Stivens Valenciart</figcaption>
+        </figure>
+        <div class="artista-texto">
+          <p class="etiqueta">Quién enseña</p>
+          <h2 id="t-artista">Stivens Valenciart, <em>tatuador de realismo y surrealismo</em></h2>
+          <p class="lead">Tatúa mangas, espaldas y piernas en negro y gris y en color, y comparte su forma de trabajar con otros tatuadores en charlas como la del brief creativo.</p>
+          <blockquote class="cita" style="margin:0;font-size:clamp(24px,2.8vw,34px)">«Para mí lo más importante antes de diseñar es comprender.»<cite>Stivens · charla del brief creativo</cite></blockquote>
+          <div class="bio-hueco hueco"><span class="pendiente">Por completar</span><span>Ciudad, años tatuando, mangas realizadas y seguidores, solo con datos reales.</span></div>
+        </div>
+      </div>
+      <div class="obras">
+        <figure><img src="img/manga-negro.jpg" alt="Manga en negro y gris"><figcaption>Manga · negro y gris</figcaption></figure>
+        <figure><img src="img/manga-color.jpg" alt="Manga a color en proceso"><figcaption>Manga · color</figcaption></figure>
+        <figure><img src="img/manga-lobo.jpg" alt="Manga con lobo en negro y gris"><figcaption>Manga · lobo</figcaption></figure>
+        <figure><img src="img/espalda-mujer.jpg" alt="Espalda con rostro, serpiente y búho"><figcaption>Espalda · negro y gris</figcaption></figure>
+        <figure><img src="img/espalda-oni.jpg" alt="Espalda completa con máscaras en rojo"><figcaption>Espalda · rojo</figcaption></figure>
+        <figure><img src="img/pecho-brazos.jpg" alt="Pecho y brazos a color"><figcaption>Pecho y brazos · color</figcaption></figure>
+      </div>
+      <div class="trayecto">
+        <div class="testimonio"><p>«Mucha satisfacción, porque siempre es un proyecto que es demorado y muchas horas de trabajo, pero el resultado vale la pena.»</p><small>Cliente de manga completa, que volvió por la espalda</small></div>
+        <div class="testimonio"><p>«Se esfuerza mucho por captar las ideas y plasmar algo con significado real en la piel.»</p><small>El mismo cliente</small></div>
+      </div>
+      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span data-promo-linea>Precio especial <b>US$49</b> · <s>US$80</s> · quedan <span data-reloj>--</span></span></div>
+    </div>
+  </section>
+
+  <!-- 11 · Oferta -->
+  <section class="banda oferta-fondo" id="oferta" aria-labelledby="t-oferta">
+    <div class="envoltura">
+      <div class="cabeza-seccion">
+        <p class="etiqueta">Oferta</p>
+        <h2 id="t-oferta">Empieza a diseñar <em>tu próxima manga</em></h2>
+      </div>
+      <div class="precio-caja">
+        <div>
+          <h3>Cómo diseñar una manga completa</h3>
+          <div class="monto"><s class="antes" data-antes>US$80</s><b data-precio>US$49</b><span>Pago único</span></div>
+          <p class="nota" data-promo-nota>Este precio especial es solo para ti y dura 20 minutos desde que entraste. Después, el curso queda en su precio normal de US$80.</p>
+          <div class="cuenta" data-cuenta aria-live="off">
+            <div><b data-m>20</b><small>minutos</small></div><div><b data-s>00</b><small>segundos</small></div>
+          </div>
+          <ul class="incluye">
+            <li>6 módulos: del brief al refinamiento</li>
+            <li>Caso práctico: una manga diseñada desde cero</li>
+            <li>Workbook y checklist final de manga</li>
+            <li>Acceso de por vida, en celular y computador</li>
+          </ul>
+        </div>
+        <div>
+          <!-- HOTMART: reemplazar href="#comprar" por el enlace del checkout (pay.hotmart.com/…) y quitar data-pendiente -->
+          <a class="btn" href="#comprar" id="btn-comprar" data-pendiente style="width:100%;padding-block:20px">Quiero el curso</a>
+          <p class="aviso" id="aviso-compra" role="status" aria-live="polite"></p>
+          <p class="nota">Pago seguro con Hotmart · acceso inmediato por correo.</p>
+          <p class="nota">Garantía: <span class="pendiente">Por definir</span> Hotmart exige un plazo mínimo, a confirmar.</p>
+          <p class="nota">Bono: <span class="pendiente">Por definir</span></p>
+        </div>
+      </div>
+
+      <div class="academia-puente" style="margin-top:clamp(40px,6vw,64px)">
+        <div class="cabeza-seccion" style="margin:0">
+          <p class="etiqueta">Después de comprar</p>
+          <h3 style="font-size:clamp(26px,3vw,36px)">Tu curso vive en la <em style="color:var(--stencil)">academia</em></h3>
+          <p class="lead">Al pagar entras a la academia de Stivens. Ahí está tu curso y ahí aparecerán los próximos cursos y el contenido gratis.</p>
+        </div>
+        <ol class="ruta">
+          <li>Pagas en el checkout seguro de Hotmart.</li>
+          <li>Ves una página de bienvenida con los siguientes pasos.</li>
+          <li>Te llega un correo para crear tu contraseña.</li>
+          <li>Entras a la academia con el correo de la compra.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · FAQ -->
+  <section class="banda banda--carbon" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="envoltura">
+      <div class="cabeza-seccion">
+        <p class="etiqueta">Preguntas frecuentes</p>
+        <h2 id="t-preguntas">Antes de <em>entrar</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>¿Para quién es?</summary><div class="resp"><p>Para tatuadores que ya hacen piezas individuales y se bloquean al construir un brazo completo. No enseña a tatuar desde cero, no es un curso de Procreate y no trae diseños para copiar. <span class="pendiente">A confirmar con Stivens</span></p></div></details>
+        <details><summary>¿Sirve para negro y gris y para color?</summary><div class="resp"><p><span class="pendiente">A confirmar con Stivens</span></p></div></details>
+        <details><summary>¿Cómo accedo y por cuánto tiempo?</summary><div class="resp"><p>Al aprobarse el pago te llega un correo para crear la contraseña y entras a la academia con el correo de la compra. Es grabado y el acceso es de por vida.</p></div></details>
+        <details><summary>¿Puedo pagar desde mi país?</summary><div class="resp"><p>El pago se hace en Hotmart, que muestra los medios disponibles para cada país. <span class="pendiente">Confirmar países y medios</span></p></div></details>
+      </div>
+      <div class="cierre" style="margin-top:clamp(40px,6vw,64px)">
+        <p class="lead">¿Otra duda? Escríbenos por WhatsApp: <span data-whatsapp><span class="pendiente">Número por definir</span></span></p>
+        <a class="btn" href="#oferta">Quiero el curso</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© 2026 Stivens Valenciart · academia, nombre provisional</span>
+    <span>Pagos procesados por Hotmart</span>
+  </div>
+</footer>
+
+<div class="barra-movil" aria-label="Precio y compra">
+  <div><b data-precio>US$49</b><small data-promo-movil><s>US$80</s> · quedan <span data-reloj>--</span></small></div>
+  <a class="btn btn--chico" href="#oferta">Quiero el curso</a>
+</div>
+
+<script>
+{
+  const modulos = [
+    ['01', 'Concepto', 'Brief y conceptualización'],
+    ['02', 'Cuerpo', 'Anatomía y estructura del brazo'],
+    ['03', 'Estructura', 'Boceto, maquetación y jerarquía'],
+    ['04', 'Flujo', 'Gestalt, conexión y flujo'],
+    ['05', 'Lectura', 'Legibilidad, contraste y valoración tonal'],
+    ['06', 'Refinamiento', 'Ajustes finales antes del stencil']
+  ];
+  document.getElementById('lista-modulos').innerHTML = modulos.map(([n, paso, t]) =>
+    `<div class="mod"><span class="num">${n}</span><h3>${paso}</h3><p>${t}</p></div>`
+  ).join('');
+
+  // Temporizador por visitante: empieza en su primera visita y se guarda en su navegador,
+  // así no se reinicia al recargar. Al llegar a cero, el precio y los botones pasan de verdad a US$80.
+  const CFG = window.CONFIG || {};          // los valores se cambian en config.js
+  const MINUTOS = CFG.minutos || 20;
+  const ENLACE_49 = CFG.enlace49 || '';
+  const ENLACE_80 = CFG.enlace80 || '';
+  const CLAVE = 'sv-oferta-inicio';
+  let inicio = Date.now();
+  try { const g = Number(localStorage.getItem(CLAVE)); if (g > 0) inicio = g; else localStorage.setItem(CLAVE, String(inicio)); } catch (e) {}
+  const FIN = inicio + MINUTOS * 60000;
+  const dos = n => String(n).padStart(2, '0');
+  const todos = sel => document.querySelectorAll(sel);
+  const terminar = () => {
+    todos('[data-precio]').forEach(el => { el.textContent = 'US$80'; });
+    todos('[data-antes]').forEach(el => { el.style.display = 'none'; });
+    todos('[data-promo]').forEach(el => { el.textContent = 'El precio especial terminó. El curso está en US$80.'; });
+    todos('[data-promo-linea]').forEach(el => { el.innerHTML = 'Precio <b>US$80</b>'; });
+    todos('[data-promo-movil]').forEach(el => { el.textContent = 'Pago único'; });
+    todos('[data-promo-nota]').forEach(el => { el.textContent = 'El precio especial de US$49 terminó.'; });
+    todos('[data-cuenta]').forEach(el => { el.style.display = 'none'; });
+    window.enlacePago = ENLACE_80;
+  };
+  window.enlacePago = ENLACE_49;
+  const tic = () => {
+    const ms = FIN - Date.now();
+    if (ms <= 0) { terminar(); return false; }
+    const t = Math.floor(ms / 1000), m = Math.floor(t / 60), sg = t % 60;
+    todos('[data-reloj]').forEach(el => { el.textContent = `${dos(m)}:${dos(sg)}`; });
+    todos('[data-cuenta]').forEach(el => { el.querySelector('[data-m]').textContent = dos(m); el.querySelector('[data-s]').textContent = dos(sg); });
+    return true;
+  };
+  if (tic()) { const reloj = setInterval(() => { if (!tic()) clearInterval(reloj); }, 1000); }
+
+  const btn = document.getElementById('btn-comprar');
+  const aviso = document.getElementById('aviso-compra');
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    if (window.enlacePago) { location.href = window.enlacePago; return; }
+    aviso.textContent = 'Aún no hay enlace de pago: se pone en config.js cuando el curso exista en Hotmart.';
+  });
+  if (CFG.whatsapp) {
+    document.querySelectorAll('[data-whatsapp]').forEach(el => { el.innerHTML = `<a href="https://wa.me/${CFG.whatsapp}">+${CFG.whatsapp}</a>`; });
+  }
+
+  // Esquema del brazo: antes (parches) y después (composición)
+  const brazo = 'M150 30 C205 18 250 40 258 96 L246 250 C243 276 238 290 232 306 L214 470 L168 470 L156 306 C148 288 144 270 144 250 L122 100 C120 62 130 38 150 30 Z';
+  const base = (id) => `<defs><clipPath id="${id}"><path d="${brazo}"/></clipPath></defs>` +
+    `<path d="${brazo}" fill="var(--carbon)" stroke="var(--linea)" stroke-width="1.5"/>`;
+  const etiqueta = (x, y, t, anc) => `<text x="${x}" y="${y}" text-anchor="${anc}" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--hueso)" style="paint-order:stroke;stroke:var(--grafito);stroke-width:4px">${t}</text>`;
+
+  const parches = [[140,60,46,40],[196,52,50,44],[150,118,44,48],[204,126,40,40],[158,190,52,40],[208,196,32,46],[162,256,40,40],[200,270,36,36],[170,330,40,40],[186,390,30,40]];
+  document.getElementById('svg-antes').innerHTML = base('ca') +
+    `<g clip-path="url(#ca)">` + parches.map(([x,y,w,h], i) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${i % 2 ? '#5b5560' : '#6d6672'}" stroke="var(--tinta)" stroke-width="2"/>`).join('') +
+    `<path d="M140 108 q20 6 40 0 M150 178 q24 8 50 0 M160 244 q22 6 44 0" stroke="#8c8590" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></g>` +
+    etiqueta(112, 150, 'mismo peso', 'end') + etiqueta(112, 300, 'sin recorrido', 'end');
+
+  const comp = document.getElementById('comparador');
+  const corte = document.getElementById('corte');
+  const mover = () => comp.style.setProperty('--corte', corte.value + '%');
+  corte.addEventListener('input', mover);
+  mover();
+}
+</script>
+</body>
+</html>

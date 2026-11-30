@@ -1,0 +1,73 @@
+/* VOICE  ocasión: marca de tatuador, urbana y técnica, con la energía del logo Stivens Valenciart.
+   IDEA   el muro de grafiti negro del logo: textura oscura, azul del emblema como luz, cortes diagonales.
+   PICTURE el hero sobre la textura del logo, con el emblema y el video, y tarjetas de datos tipo ficha.
+   COLOUR negro #07090c, panel #0f1318, azul logo #03a8ec, blanco roto #f0eeea, gris #8d96a0.
+   TYPE   Anton (titulares condensados, inclinados) + Montserrat (texto).
+   LAYOUT computador: titular grande a la izquierda, video a la derecha; celular: apilado, barra fija de precio. */
+:root {
+  --tinta: #07090c; --carbon: #0c1014; --grafito: #11161c; --linea: #1f2a33;
+  --hueso: #f0eeea; --ceniza: #8d96a0; --stencil: #03a8ec; --stencil-suave: rgba(3,168,236,.12);
+  --f-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --f-texto: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+body { font-size: 16px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
+h1, h2 { font-style: italic; transform: skewX(-6deg); transform-origin: left bottom; }
+h2 { font-size: clamp(36px, 5.2vw, 64px); line-height: .98; }
+h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.1; letter-spacing: .02em; }
+h1 em, h2 em, .portada h1 .linea2 { font-style: italic; color: var(--stencil); }
+.portada h1 { font-size: clamp(46px, 6vw, 88px) !important; line-height: .92 !important; }
+.etiqueta { font: 600 12px/1.3 var(--f-texto); letter-spacing: .28em; color: var(--stencil); }
+.etiqueta::before { content: "[ "; } .etiqueta::after { content: " ]"; }
+.lead { color: #b9c0c7; }
+
+/* Textura de grafiti del logo en las bandas oscuras */
+.portada, .banda--carbon { position: relative; isolation: isolate; }
+.portada::before, .banda--carbon::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 70% at 80% 30%, rgba(3,168,236,.16), transparent 70%), url("img/textura.jpg") center / cover;
+  opacity: .55;
+}
+.banda--carbon::before { opacity: .28; }
+.banda--carbon { clip-path: polygon(0 0, 100% 28px, 100% 100%, 0 calc(100% - 28px)); padding-block: clamp(92px, 11vw, 140px); }
+
+/* Botones con corte diagonal, como el logo */
+.btn { border-radius: 0; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); background: var(--stencil); border-color: var(--stencil); color: #04121b; font: 800 14px/1 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; padding: 18px 30px; }
+.btn:hover { background: var(--hueso); border-color: var(--hueso); color: var(--tinta); }
+.btn--linea { background: transparent; color: var(--hueso); box-shadow: inset 0 0 0 1px var(--hueso); border-color: transparent; }
+.btn--linea:hover { background: var(--hueso); color: var(--tinta); }
+.btn--chico { padding: 12px 20px; font-size: 12.5px; }
+
+/* Cabecera con el logo real */
+.marca img { display: block; height: 22px; width: auto; }
+.marca .emb { height: 34px; }
+.marca { align-items: center !important; }
+.cabecera { background: rgba(7,9,12,.88); }
+.nav a { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; }
+
+/* Tarjetas tipo ficha (datos) */
+.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ficha { background: rgba(17,22,28,.86); border: 1px solid var(--linea); padding: 14px 16px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+.ficha small { display: block; font: 700 10.5px/1.2 var(--f-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--stencil); }
+.ficha b { display: block; margin-top: 6px; font: 400 34px/1 var(--f-display); }
+.emblema-fondo { position: absolute; right: -40px; top: 50%; width: min(46vw, 620px); transform: translateY(-50%); opacity: .08; z-index: -1; pointer-events: none; }
+
+/* Paneles con esquina cortada */
+.marco-hero, .comparador, .precio-caja, .curso, .extra, .bio-hueco, .academia-puente, .estado { border-radius: 0; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.marco-hero { border-color: var(--stencil); box-shadow: 0 0 0 1px rgba(3,168,236,.25), 0 30px 80px -30px rgba(3,168,236,.45); }
+.pendiente { font-family: var(--f-texto); font-weight: 700; letter-spacing: .14em; }
+.pasos .num, .mod .num, .programa .num, .tarjeta-hueco .num, .pasos-b b { font: 400 28px/1 var(--f-display); color: var(--stencil); letter-spacing: 0; }
+.mods { border-top: 2px solid var(--stencil) !important; }
+.mod h3, .pasos-b h3 { font-size: 26px; }
+.dolores li::before { content: "✕" !important; color: var(--stencil); font: 700 16px/1.6 var(--f-texto) !important; }
+.testimonio { border-left: 3px solid var(--stencil); }
+.testimonio p, .cita { font-family: var(--f-texto) !important; font-style: italic; font-weight: 500; font-size: clamp(18px, 1.8vw, 22px) !important; line-height: 1.45 !important; }
+.monto b { font-family: var(--f-display); font-style: italic; }
+.chip { font-family: var(--f-texto); font-weight: 700; }
+.chip--gratis, .chip--tuyo { background: var(--stencil); border-color: var(--stencil); color: #04121b; }
+.aviso-sup { background: var(--stencil); color: #04121b; letter-spacing: .04em; }
+.precio-caja > div + div, .antes-despues > div + div { border-left-color: var(--stencil); }
+.foto-portada::before { border-color: var(--stencil); }
+.pie { font-family: var(--f-texto); }
+@media (max-width: 600px) { .fichas b { font-size: 26px; } .ficha { padding: 12px; } .banda--carbon { clip-path: polygon(0 0, 100% 14px, 100% 100%, 0 calc(100% - 14px)); } }
