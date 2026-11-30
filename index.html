@@ -367,6 +367,12 @@
     if (window.enlacePago) { location.href = window.enlacePago; return; }
     aviso.textContent = 'Aún no hay enlace de pago: se pone en config.js cuando el curso exista en Hotmart.';
   });
+  // Con enlace de pago, todos los botones "Quiero el curso" van directo al pago de Hotmart.
+  if (window.enlacePago) {
+    document.querySelectorAll('a.btn').forEach(a => {
+      if (a.textContent.trim() === 'Quiero el curso') { a.href = window.enlacePago; a.removeAttribute('data-pendiente'); }
+    });
+  }
   if (CFG.whatsapp) {
     document.querySelectorAll('[data-whatsapp]').forEach(el => { el.innerHTML = `<a href="https://wa.me/${CFG.whatsapp}">+${CFG.whatsapp}</a>`; });
   }
