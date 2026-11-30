@@ -135,15 +135,9 @@
 .artista figure img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
 
 .aviso-sup b { font-weight: 800; }
-.reloj-corto { font-variant-numeric: tabular-nums; font-weight: 800; opacity: 1 !important; }
 .cta-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
 .cta-linea span { font-size: 14px; color: var(--ceniza); }
 .cta-linea b { color: var(--hueso); font-size: 17px; }
-.monto .antes { font: italic 400 clamp(26px, 3vw, 36px)/1 var(--f-display); color: var(--ceniza); text-decoration-thickness: 2px; }
-.cuenta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; gap: 8px; }
-.cuenta div { background: rgba(3,168,236,.1); border: 1px solid rgba(3,168,236,.35); padding: 10px 6px; text-align: center; }
-.cuenta b { display: block; font: 400 clamp(26px, 3vw, 36px)/1 var(--f-display); font-variant-numeric: tabular-nums; }
-.cuenta small { font: 700 10px/1.2 var(--f-texto); letter-spacing: .16em; text-transform: uppercase; color: var(--stencil); }
 .barra-movil small span { font-variant-numeric: tabular-nums; }
 .barra-movil small { white-space: nowrap; letter-spacing: .02em; }
 .barra-movil .btn { white-space: nowrap; padding-inline: 16px; }
@@ -152,7 +146,7 @@
 </head>
 <body>
 
-<div class="aviso-sup" data-promo>Oferta especial: <b>US$49</b> en lugar de US$80 · tu precio se mantiene por <span class="reloj-corto" data-reloj>--</span></div>
+<div class="aviso-sup">Curso completo · <b>US$49</b> pago único · acceso de por vida</div>
 
 <header class="cabecera">
   <div class="envoltura">
@@ -211,7 +205,7 @@
           <li>Conectas todo con humo o fondos genéricos.</li>
         </ul>
         <p class="nota-maqueta">Arrastra la barra. A la derecha, una manga real de Stivens en Procreate. <span class="pendiente">Falta el antes real</span> las referencias sueltas con que empezó esa misma manga.</p>
-        <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span data-promo-linea>Precio especial <b>US$49</b> · <s>US$80</s> · quedan <span data-reloj>--</span></span></div>
+        <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$49</b> · pago único</span></div>
       </div>
     </div>
   </section>
@@ -236,7 +230,7 @@
         <div class="extra"><span class="etiqueta">Incluido</span><h3>Workbook</h3><p>Plantilla de construcción para tu propia manga.</p></div>
         <div class="extra"><span class="etiqueta">Incluido</span><h3>Checklist final</h3><p>Para revisar la manga antes de tatuarla.</p></div>
       </div>
-      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span data-promo-linea>Precio especial <b>US$49</b> · <s>US$80</s> · quedan <span data-reloj>--</span></span></div>
+      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$49</b> · pago único</span></div>
     </div>
   </section>
 
@@ -268,7 +262,7 @@
         <div class="testimonio"><p>«Mucha satisfacción, porque siempre es un proyecto que es demorado y muchas horas de trabajo, pero el resultado vale la pena.»</p><small>Cliente de manga completa, que volvió por la espalda</small></div>
         <div class="testimonio"><p>«Se esfuerza mucho por captar las ideas y plasmar algo con significado real en la piel.»</p><small>El mismo cliente</small></div>
       </div>
-      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span data-promo-linea>Precio especial <b>US$49</b> · <s>US$80</s> · quedan <span data-reloj>--</span></span></div>
+      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$49</b> · pago único</span></div>
     </div>
   </section>
 
@@ -282,11 +276,7 @@
       <div class="precio-caja">
         <div>
           <h3>Cómo diseñar una manga completa</h3>
-          <div class="monto"><s class="antes" data-antes>US$80</s><b data-precio>US$49</b><span>Pago único</span></div>
-          <p class="nota" data-promo-nota>Este precio especial es solo para ti y dura 20 minutos desde que entraste. Después, el curso queda en su precio normal de US$80.</p>
-          <div class="cuenta" data-cuenta aria-live="off">
-            <div><b data-m>20</b><small>minutos</small></div><div><b data-s>00</b><small>segundos</small></div>
-          </div>
+          <div class="monto"><b>US$49</b><span>Pago único</span></div>
           <ul class="incluye">
             <li>6 módulos: del brief al refinamiento</li>
             <li>Caso práctico: una manga diseñada desde cero</li>
@@ -349,7 +339,7 @@
 </footer>
 
 <div class="barra-movil" aria-label="Precio y compra">
-  <div><b data-precio>US$49</b><small data-promo-movil><s>US$80</s> · quedan <span data-reloj>--</span></small></div>
+  <div><b>US$49</b><small>Pago único</small></div>
   <a class="btn btn--chico" href="#oferta">Quiero el curso</a>
 </div>
 
@@ -367,38 +357,8 @@
     `<div class="mod"><span class="num">${n}</span><h3>${paso}</h3><p>${t}</p></div>`
   ).join('');
 
-  // Temporizador por visitante: empieza en su primera visita y se guarda en su navegador,
-  // así no se reinicia al recargar. Al llegar a cero, el precio y los botones pasan de verdad a US$80.
   const CFG = window.CONFIG || {};          // los valores se cambian en config.js
-  const MINUTOS = CFG.minutos || 20;
-  const ENLACE_49 = CFG.enlace49 || '';
-  const ENLACE_80 = CFG.enlace80 || '';
-  const CLAVE = 'sv-oferta-inicio';
-  let inicio = Date.now();
-  try { const g = Number(localStorage.getItem(CLAVE)); if (g > 0) inicio = g; else localStorage.setItem(CLAVE, String(inicio)); } catch (e) {}
-  const FIN = inicio + MINUTOS * 60000;
-  const dos = n => String(n).padStart(2, '0');
-  const todos = sel => document.querySelectorAll(sel);
-  const terminar = () => {
-    todos('[data-precio]').forEach(el => { el.textContent = 'US$80'; });
-    todos('[data-antes]').forEach(el => { el.style.display = 'none'; });
-    todos('[data-promo]').forEach(el => { el.textContent = 'El precio especial terminó. El curso está en US$80.'; });
-    todos('[data-promo-linea]').forEach(el => { el.innerHTML = 'Precio <b>US$80</b>'; });
-    todos('[data-promo-movil]').forEach(el => { el.textContent = 'Pago único'; });
-    todos('[data-promo-nota]').forEach(el => { el.textContent = 'El precio especial de US$49 terminó.'; });
-    todos('[data-cuenta]').forEach(el => { el.style.display = 'none'; });
-    window.enlacePago = ENLACE_80;
-  };
-  window.enlacePago = ENLACE_49;
-  const tic = () => {
-    const ms = FIN - Date.now();
-    if (ms <= 0) { terminar(); return false; }
-    const t = Math.floor(ms / 1000), m = Math.floor(t / 60), sg = t % 60;
-    todos('[data-reloj]').forEach(el => { el.textContent = `${dos(m)}:${dos(sg)}`; });
-    todos('[data-cuenta]').forEach(el => { el.querySelector('[data-m]').textContent = dos(m); el.querySelector('[data-s]').textContent = dos(sg); });
-    return true;
-  };
-  if (tic()) { const reloj = setInterval(() => { if (!tic()) clearInterval(reloj); }, 1000); }
+  window.enlacePago = CFG.enlacePago || '';
 
   const btn = document.getElementById('btn-comprar');
   const aviso = document.getElementById('aviso-compra');
