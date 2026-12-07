@@ -387,8 +387,9 @@
     const fig = caja.closest('figure');
     caja.classList.add('con-video');
     fig.querySelector('.rotulo')?.remove();
-    const enlaceYT = yt ? `https://www.youtube.com/watch?v=${yt}` : v;
-    fig.querySelector('figcaption').innerHTML = `Mira el video: en 7 minutos te cuento de qué se trata el curso. <a href="${enlaceYT}" target="_blank" rel="noopener">¿No carga? Velo en YouTube</a>`;
+    const respaldo = yt ? `https://www.youtube.com/watch?v=${yt}` : (CFG.videoRespaldo || '');
+    fig.querySelector('figcaption').innerHTML = 'Mira el video: en 7 minutos te cuento de qué se trata el curso.' + (respaldo ? ` <a href="${respaldo}" target="_blank" rel="noopener">¿No carga? Velo en YouTube</a>` : '');
+    if (!yt && CFG.videoPortada) caja.querySelector('img').src = CFG.videoPortada;
     const boton = document.createElement('button');
     boton.className = 'play'; boton.type = 'button'; boton.setAttribute('aria-label', 'Reproducir el video de venta');
     caja.querySelector('span.play')?.replaceWith(boton);
@@ -396,7 +397,7 @@
       if (caja.querySelector('iframe, video')) return;
       caja.innerHTML = yt
         ? `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0&playsinline=1${/^https?:/.test(location.origin) ? '&origin=' + encodeURIComponent(location.origin) : ''}" title="Video de venta del curso" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-        : `<video src="${v}" controls autoplay playsinline></video>`;
+        : `<video src="${v}" controls autoplay playsinline preload="auto"${CFG.videoPortada ? ` poster="${CFG.videoPortada}"` : ''}></video>`;
     });
   }
   if (CFG.whatsapp) {
