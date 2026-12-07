@@ -119,6 +119,9 @@
 .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .hero-foto .play { position: absolute; left: 50%; top: 52%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: var(--stencil); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(3,168,236,.2); }
 .hero-foto .play::before { content: ""; margin-left: 6px; border-left: 20px solid #04121b; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.hero-foto.con-video { aspect-ratio: 9 / 16; max-height: 80vh; margin-inline: auto; cursor: pointer; }
+.hero-foto iframe, .hero-foto video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.hero-foto button.play { border: 0; cursor: pointer; padding: 0; }
 .foto-despues { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .proceso { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
 .proceso figure { margin: 0; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #000; }
@@ -372,6 +375,26 @@
   if (window.enlacePago) {
     document.querySelectorAll('a.btn').forEach(a => {
       if (a.textContent.trim() === 'Quiero el curso') { a.href = window.enlacePago; a.removeAttribute('data-pendiente'); }
+    });
+  }
+  // Video de venta: CFG.videoVenta = ID o enlace de YouTube, o enlace directo a un .mp4.
+  // Se carga solo cuando la persona toca play, para que la página abra rápido.
+  if (CFG.videoVenta) {
+    const v = CFG.videoVenta.trim();
+    const yt = (v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(v) ? v : '');
+    const caja = document.querySelector('.hero-foto');
+    const fig = caja.closest('figure');
+    caja.classList.add('con-video');
+    fig.querySelector('.rotulo')?.remove();
+    fig.querySelector('figcaption').textContent = 'Mira el video: en 7 minutos te cuento de qué se trata el curso.';
+    const boton = document.createElement('button');
+    boton.className = 'play'; boton.type = 'button'; boton.setAttribute('aria-label', 'Reproducir el video de venta');
+    caja.querySelector('span.play')?.replaceWith(boton);
+    caja.addEventListener('click', () => {
+      if (caja.querySelector('iframe, video')) return;
+      caja.innerHTML = yt
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video de venta del curso" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+        : `<video src="${v}" controls autoplay playsinline></video>`;
     });
   }
   if (CFG.whatsapp) {
