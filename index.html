@@ -29,6 +29,12 @@
 .video-titulo p:last-child { margin: 0; color: var(--ceniza); font-size: 15px; }
 .barra-movil.oculta { transform: translateY(110%); }
 .barra-movil { transition: transform .3s ease; }
+.videos-prueba { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: clamp(16px, 3vw, 40px); }
+.videos-prueba figure { margin: 0; min-width: 0; }
+.videos-prueba video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border: 1px solid var(--linea); display: block; }
+.videos-prueba figcaption { margin-top: 10px; font: 400 12.5px/1.45 var(--f-mono); color: var(--ceniza); }
+.videos-prueba figcaption b { display: block; font: 400 20px/1.1 var(--f-display); text-transform: uppercase; color: var(--hueso); margin-bottom: 4px; }
+@media (max-width: 560px) { .videos-prueba { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .videos-prueba figcaption b { font-size: 16px; } }
 .marco-hero figcaption a { color: var(--stencil); }
 @media (min-width: 861px) { .portada .envoltura { grid-template-columns: 1fr 1.05fr; } }
 @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } .marco-hero { order: 0; } }
@@ -194,12 +200,12 @@
   <section class="banda banda--carbon" id="demo" aria-labelledby="t-demo">
     <div class="envoltura demo">
       <div class="comparador" id="comparador">
-        <img class="foto-despues" src="img/manga-antes.jpg" alt="Ejemplo de manga armada pegando imágenes sueltas, sin composición">
+        <img class="foto-despues" src="img/manga-antes.jpg" alt="Manga armada pegando imágenes sueltas: lobo, reloj, bosque y brújula en bloques">
         <img class="capa-despues foto-despues" src="img/manga-procreate.jpg" alt="Manga completa diseñada por Stivens en Procreate sobre un brazo 3D">
         <span class="divisor"></span>
         <span class="lado lado--a">Antes del curso</span>
         <span class="lado lado--b">Después del curso</span>
-        <input type="range" id="corte" min="0" max="100" value="58" aria-label="Arrastra para comparar el antes y el después">
+        <input type="range" id="corte" min="0" max="100" value="68" aria-label="Arrastra para comparar el antes y el después">
       </div>
       <div class="demo-texto">
         <p class="etiqueta">El problema</p>
@@ -210,7 +216,7 @@
           <li>Se ve bien en plano, pero pierde lectura en el brazo.</li>
           <li>Conectas todo con humo o fondos genéricos.</li>
         </ul>
-        <p class="nota-maqueta">Arrastra la barra: a la izquierda, imágenes sueltas pegadas en el brazo; a la derecha, una manga de Stivens diseñada como una sola composición.</p>
+        <p class="nota-maqueta">Arrastra la barra: a la izquierda, una manga armada con imágenes pegadas; a la derecha, una manga de Stivens diseñada como una sola composición.</p>
         <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$49</b> · pago único</span></div>
       </div>
     </div>
@@ -222,7 +228,7 @@
       <div class="cabeza-seccion">
         <p class="etiqueta">Contenido</p>
         <h2 id="t-contenido">Un método en <em>6 pasos</em></h2>
-        <p class="lead">Concepto, cuerpo, estructura, flujo, lectura y refinamiento: un módulo por paso,.</p>
+        <p class="lead">Concepto, cuerpo, estructura, flujo, lectura y refinamiento: un módulo por paso.</p>
       </div>
       <div class="proceso">
         <figure><video src="video/proceso.mp4" poster="img/proceso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stivens tatuando un rostro a color"></video><figcaption>En la piel</figcaption></figure>
@@ -255,6 +261,16 @@
           <blockquote class="cita" style="margin:0;font-size:clamp(24px,2.8vw,34px)">«Para mí lo más importante antes de diseñar es comprender.»<cite>Stivens · charla del brief creativo</cite></blockquote>
           <div class="bio-hueco hueco"><span class="pendiente">Por completar</span><span>Ciudad, años tatuando, mangas realizadas y seguidores, solo con datos reales.</span></div>
         </div>
+      </div>
+      <div class="videos-prueba">
+        <figure>
+          <video src="video/manga-desde-cero.mp4" poster="img/manga-desde-cero-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="Diseño de una manga desde cero, acelerado"></video>
+          <figcaption><b>Una manga desde cero</b> Del primer trazo al diseño final, acelerado.</figcaption>
+        </figure>
+        <figure>
+          <video src="video/testimonio.mp4" poster="img/testimonio-poster.jpg" controls playsinline preload="none" aria-label="Testimonio de un alumno de asesoría"></video>
+          <figcaption><b>Testimonio</b> Un alumno de asesoría cuenta con qué se quedó.</figcaption>
+        </figure>
       </div>
       <div class="obras">
         <figure><img src="img/manga-negro.jpg" alt="Manga en negro y gris"><figcaption>Manga · negro y gris</figcaption></figure>
@@ -410,6 +426,11 @@
     new IntersectionObserver(([e]) => {
       barra.classList.toggle('oculta', e.isIntersecting || e.boundingClientRect.top > 0);
     }).observe(marco);
+  }
+  // Videos que se reproducen solos (sin sonido) cuando se ven en pantalla.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .4 });
+    document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
   }
   if (CFG.whatsapp) {
     document.querySelectorAll('[data-whatsapp]').forEach(el => { el.innerHTML = `<a href="https://wa.me/${CFG.whatsapp}">${CFG.whatsappTexto || '+' + CFG.whatsapp}</a>`; });
