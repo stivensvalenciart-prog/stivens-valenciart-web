@@ -35,6 +35,12 @@
 .videos-prueba figcaption { margin-top: 10px; font: 400 12.5px/1.45 var(--f-mono); color: var(--ceniza); }
 .videos-prueba figcaption b { display: block; font: 400 20px/1.1 var(--f-display); text-transform: uppercase; color: var(--hueso); margin-bottom: 4px; }
 @media (max-width: 560px) { .videos-prueba { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .videos-prueba figcaption b { font-size: 16px; } }
+.monto .antes { font: italic 400 clamp(26px, 3vw, 36px)/1 var(--f-display); color: var(--ceniza); text-decoration-thickness: 2px; }
+.cuenta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 360px; gap: 8px; margin-top: 10px; }
+.cuenta div { background: rgba(3,168,236,.1); border: 1px solid rgba(3,168,236,.35); padding: 10px 4px; text-align: center; }
+.cuenta b { display: block; font: 400 clamp(24px, 3vw, 34px)/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.cuenta small { font: 700 10px/1.2 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--stencil); }
+[data-lanz][hidden] { display: none !important; }
 .marco-hero figcaption a { color: var(--stencil); }
 @media (min-width: 861px) { .portada .envoltura { grid-template-columns: 1fr 1.05fr; } }
 @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } .marco-hero { order: 0; } }
@@ -217,7 +223,7 @@
           <li>Conectas todo con humo o fondos genéricos.</li>
         </ul>
         <p class="nota-maqueta">Arrastra la barra: a la izquierda, una manga armada con imágenes pegadas; a la derecha, una manga de Stivens diseñada como una sola composición.</p>
-        <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$97</b> · pago único</span></div>
+        <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><span data-lanz-corto></span><b data-precio>US$97</b> · pago único</span></div>
       </div>
     </div>
   </section>
@@ -242,7 +248,7 @@
         <div class="extra"><span class="etiqueta">Incluido</span><h3>Workbook</h3><p>Plantilla de construcción para tu propia manga.</p></div>
         <div class="extra"><span class="etiqueta">Incluido</span><h3>Checklist final</h3><p>Para revisar la manga antes de tatuarla.</p></div>
       </div>
-      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$97</b> · pago único</span></div>
+      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><span data-lanz-corto></span><b data-precio>US$97</b> · pago único</span></div>
     </div>
   </section>
 
@@ -284,7 +290,7 @@
         <div class="testimonio"><p>«Mucha satisfacción, porque siempre es un proyecto que es demorado y muchas horas de trabajo, pero el resultado vale la pena.»</p><small>Cliente de manga completa, que volvió por la espalda</small></div>
         <div class="testimonio"><p>«Se esfuerza mucho por captar las ideas y plasmar algo con significado real en la piel.»</p><small>El mismo cliente</small></div>
       </div>
-      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$97</b> · pago único</span></div>
+      <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><span data-lanz-corto></span><b data-precio>US$97</b> · pago único</span></div>
     </div>
   </section>
 
@@ -298,7 +304,12 @@
       <div class="precio-caja">
         <div>
           <h3>Cómo diseñar una manga completa</h3>
-          <div class="monto"><b>US$97</b><span>Pago único</span></div>
+          <p class="etiqueta" data-lanz hidden>Precio de lanzamiento</p>
+          <div class="monto"><s class="antes" data-lanz hidden>US$120</s><b data-precio>US$97</b><span>Pago único</span></div>
+          <div data-lanz hidden>
+            <p class="nota">Después del <span data-lanz-fecha></span> el curso sube a US$120.</p>
+            <div class="cuenta"><div><b data-d>00</b><small>días</small></div><div><b data-h>00</b><small>horas</small></div><div><b data-m>00</b><small>min</small></div><div><b data-s>00</b><small>seg</small></div></div>
+          </div>
           <ul class="incluye">
             <li>6 módulos: del brief al refinamiento</li>
             <li>Caso práctico: una manga diseñada desde cero</li>
@@ -360,7 +371,7 @@
 </footer>
 
 <div class="barra-movil" aria-label="Precio y compra">
-  <div><b>US$97</b><small>Pago único</small></div>
+  <div><b data-precio>US$97</b><small>Pago único</small></div>
   <a class="btn btn--chico" href="#oferta">Quiero el curso</a>
 </div>
 
@@ -380,6 +391,33 @@
 
   const CFG = window.CONFIG || {};          // los valores se cambian en config.js
   window.enlacePago = CFG.enlacePago || '';
+
+  // Precio de lanzamiento: hasta CFG.lanzamientoFin se ve US$97 con US$120 tachado y una cuenta regresiva.
+  // Pasada esa fecha la página muestra US$120 y usa CFG.enlaceNormal (subir también el precio en Hotmart).
+  const FIN_LANZ = CFG.lanzamientoFin ? new Date(CFG.lanzamientoFin).getTime() : 0;
+  const dos = n => String(n).padStart(2, '0');
+  const todos = sel => document.querySelectorAll(sel);
+  if (FIN_LANZ) {
+    const fecha = new Date(FIN_LANZ).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' });
+    todos('[data-lanz-fecha]').forEach(el => { el.textContent = fecha; });
+    const tic = () => {
+      const ms = FIN_LANZ - Date.now();
+      if (ms <= 0) {
+        todos('[data-lanz]').forEach(el => { el.hidden = true; });
+        todos('[data-lanz-corto]').forEach(el => { el.textContent = ''; });
+        todos('[data-precio]').forEach(el => { el.textContent = 'US$120'; });
+        window.enlacePago = CFG.enlaceNormal || window.enlacePago;
+        return false;
+      }
+      todos('[data-lanz]').forEach(el => { el.hidden = false; });
+      todos('[data-lanz-corto]').forEach(el => { el.innerHTML = '<s>US$120</s> '; });
+      const t = Math.floor(ms / 1000);
+      const v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+      for (const k in v) todos('[data-' + k + ']').forEach(el => { el.textContent = dos(v[k]); });
+      return true;
+    };
+    if (tic()) { const reloj = setInterval(() => { if (!tic()) clearInterval(reloj); }, 1000); }
+  }
 
   const btn = document.getElementById('btn-comprar');
   const aviso = document.getElementById('aviso-compra');
