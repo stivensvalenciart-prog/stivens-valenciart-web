@@ -80,7 +80,7 @@
 @media (max-width: 1000px) { .pasos--6 { grid-template-columns: repeat(3, 1fr); row-gap: 26px; } .pasos--6 li:nth-child(4) { padding-left: 0; border-left: 0; } }
 @media (max-width: 560px) { .pasos--6 { grid-template-columns: 1fr 1fr; } .pasos--6 li:nth-child(4) { padding-left: 18px; border-left: 1px solid var(--linea); } .pasos--6 li:nth-child(odd) { padding-left: 0; border-left: 0; } }
 
-.mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
+.mods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
 .mod { padding: 18px 18px 18px 0; display: grid; gap: 6px; border-bottom: 1px solid var(--linea); }
 .mod .num { font: 500 12px/1 var(--f-mono); color: var(--stencil); letter-spacing: .1em; }
 .mod h3 { font-size: 24px; }
@@ -90,7 +90,7 @@
 .extra { border: 1px solid var(--linea); padding: 20px; display: grid; gap: 8px; background: var(--grafito); }
 .extra h3 { font-size: 21px; }
 .extra p { font-size: 14.5px; color: var(--ceniza); }
-@media (max-width: 760px) { .mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
+@media (max-width: 760px) { .mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px dashed var(--stencil); }
 .mod { padding: 18px 18px 18px 0; display: grid; gap: 6px; border-bottom: 1px solid var(--linea); }
 .mod .num { font: 500 12px/1 var(--f-mono); color: var(--stencil); letter-spacing: .1em; }
 .mod h3 { font-size: 24px; }
@@ -191,7 +191,7 @@
           <a class="btn" href="#oferta">Quiero el curso</a>
           <a class="btn btn--linea" href="#contenido">Ver el contenido</a>
         </div>
-        <div class="fichas"><div class="ficha"><small>Módulos</small><b>6 + caso</b></div><div class="ficha"><small>Acceso</small><b>De por vida</b></div></div>
+        <div class="fichas"><div class="ficha"><small>Contenido</small><b>4 módulos · 12 clases</b></div><div class="ficha"><small>Acceso</small><b>De por vida</b></div></div>
       </div>
       <figure class="marco-hero" style="margin:0">
         <div class="video-titulo"><p class="etiqueta">Mira esto primero</p><h2>Por qué tus mangas terminan <em>pareciendo un collage</em></h2><p>Dale play y míralo hasta el final: ahí te explico cómo lo resuelvo yo.</p></div>
@@ -233,8 +233,8 @@
     <div class="envoltura">
       <div class="cabeza-seccion">
         <p class="etiqueta">Contenido</p>
-        <h2 id="t-contenido">Un método en <em>6 pasos</em></h2>
-        <p class="lead">Concepto, cuerpo, estructura, flujo, lectura y refinamiento: un módulo por paso.</p>
+        <h2 id="t-contenido">4 módulos, <em>12 clases</em></h2>
+        <p class="lead">Todo en video: brief, composición, proyectos reales y anatomía del brazo.</p>
       </div>
       <div class="proceso">
         <figure><video src="video/proceso.mp4" poster="img/proceso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stivens tatuando un rostro a color"></video><figcaption>En la piel</figcaption></figure>
@@ -243,11 +243,6 @@
         <figure><img src="img/tatuando-espalda.jpg" alt="Stivens tatuando una espalda en su estudio" loading="lazy"><figcaption>Piezas grandes</figcaption></figure>
       </div>
       <div class="mods" id="lista-modulos"></div>
-      <div class="extras">
-        <div class="extra"><span class="etiqueta">Incluido</span><h3>Caso práctico completo</h3><p>Una manga diseñada desde cero, paso a paso.</p></div>
-        <div class="extra"><span class="etiqueta">Incluido</span><h3>Workbook</h3><p>Plantilla de construcción para tu propia manga.</p></div>
-        <div class="extra"><span class="etiqueta">Incluido</span><h3>Checklist final</h3><p>Para revisar la manga antes de tatuarla.</p></div>
-      </div>
       <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><span data-lanz-corto></span><b data-precio>US$97</b> · pago único</span></div>
     </div>
   </section>
@@ -311,9 +306,8 @@
             <div class="cuenta"><div><b data-m>15</b><small>min</small></div><div><b data-s>00</b><small>seg</small></div></div>
           </div>
           <ul class="incluye">
-            <li>6 módulos: del brief al refinamiento</li>
-            <li>Caso práctico: una manga diseñada desde cero</li>
-            <li>Workbook y checklist final de manga</li>
+            <li>4 módulos y 12 clases en video</li>
+            <li>Proyectos reales: brazo, pierna y espalda completa</li>
             <li>Acceso de por vida, en celular y computador</li>
           </ul>
         </div>
@@ -322,7 +316,6 @@
           <a class="btn" href="#comprar" id="btn-comprar" data-pendiente style="width:100%;padding-block:20px">Quiero el curso</a>
           <p class="aviso" id="aviso-compra" role="status" aria-live="polite"></p>
           <p class="nota">Pago seguro con Hotmart · acceso inmediato por correo.</p>
-          <p class="nota">Bono: <span class="pendiente">Por definir</span></p>
         </div>
       </div>
 
@@ -351,7 +344,6 @@
       </div>
       <div class="faq">
         <details><summary>¿Para quién es?</summary><div class="resp"><p>Para tatuadores que ya hacen piezas individuales y se bloquean al construir un brazo completo. No enseña a tatuar desde cero, no es un curso de Procreate y no trae diseños para copiar. <span class="pendiente">A confirmar con Stivens</span></p></div></details>
-        <details><summary>¿Sirve para negro y gris y para color?</summary><div class="resp"><p><span class="pendiente">A confirmar con Stivens</span></p></div></details>
         <details><summary>¿Cómo accedo y por cuánto tiempo?</summary><div class="resp"><p>Al aprobarse el pago te llega un correo para crear la contraseña y entras a la academia con el correo de la compra. Es grabado y el acceso es de por vida.</p></div></details>
         <details><summary>¿Puedo pagar desde mi país?</summary><div class="resp"><p>Sí, lo puedes comprar desde cualquier país. El pago se hace en Hotmart, que te muestra los medios de pago disponibles donde estés.</p></div></details>
       </div>
@@ -378,12 +370,10 @@
 <script>
 {
   const modulos = [
-    ['01', 'Concepto', 'Brief y conceptualización'],
-    ['02', 'Cuerpo', 'Anatomía y estructura del brazo'],
-    ['03', 'Estructura', 'Boceto, maquetación y jerarquía'],
-    ['04', 'Flujo', 'Gestalt, conexión y flujo'],
-    ['05', 'Lectura', 'Legibilidad, contraste y valoración tonal'],
-    ['06', 'Refinamiento', 'Ajustes finales antes del stencil']
+    ['01', 'Antes de diseñar', 'Introducción · Brief creativo · Lluvia de ideas · IA para diseñar'],
+    ['02', 'Composición y Gestalt', 'Forma compositiva · Psicología a favor · Gestalt: cierre · Gestalt: figura y fondo'],
+    ['03', 'Proyectos aplicados', 'Brazo interno completo · Repaso de proyectos · Espalda completa'],
+    ['04', 'Anatomía', 'El brazo: proporciones y deformaciones']
   ];
   document.getElementById('lista-modulos').innerHTML = modulos.map(([n, paso, t]) =>
     `<div class="mod"><span class="num">${n}</span><h3>${paso}</h3><p>${t}</p></div>`
