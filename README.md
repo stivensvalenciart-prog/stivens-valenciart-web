@@ -2,7 +2,7 @@
 
 - `index.html`: página de venta del curso de mangas.
 - `academia.html`: página de la academia.
-- `config.js`: lo único que hay que cambiar a mano: enlace de pago de Hotmart (curso a US$49, precio fijo) y WhatsApp.
+- `config.js`: lo único que hay que cambiar a mano: enlace de pago de Hotmart (curso a US$97, precio fijo) y WhatsApp.
 - `img/`, `video/`, `base.css`, `tema.css`: imágenes y estilos.
 
 Antes del lanzamiento: quitar `<meta name="robots" content="noindex">` de los dos HTML, llenar `config.js` y completar lo marcado "Por definir" (garantía, bono, bio, "antes" de la barra).

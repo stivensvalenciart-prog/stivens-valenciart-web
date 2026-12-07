@@ -1,6 +1,6 @@
 // Ajustes de la página. Solo hay que cambiar lo que está entre comillas.
 window.CONFIG = {
-  // Enlace de pago de Hotmart del curso (US$49). Vacío = el botón avisa que falta.
+  // Enlace de pago de Hotmart del curso (US$97). Vacío = el botón avisa que falta.
   enlacePago: 'https://pay.hotmart.com/B108736578S',
   // Video de venta: archivo de la página (video/venta.mp4) o enlace de YouTube. Vacío = se ve la foto con el aviso.
   videoVenta: 'video/venta.mp4',
