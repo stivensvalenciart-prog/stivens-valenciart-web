@@ -264,7 +264,7 @@
       </div>
       <div class="videos-prueba">
         <figure>
-          <video src="video/manga-desde-cero.mp4" poster="img/manga-desde-cero-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="Diseño de una manga desde cero, acelerado"></video>
+          <video src="video/manga-desde-cero.mp4" poster="img/manga-desde-cero-poster.jpg" muted loop playsinline preload="none" data-auto data-velocidad="1.5" aria-label="Diseño de una manga desde cero, acelerado"></video>
           <figcaption><b>Una manga desde cero</b> Del primer trazo al diseño final, acelerado.</figcaption>
         </figure>
         <figure>
@@ -427,8 +427,8 @@
   }
   // Videos que se reproducen solos (sin sonido) cuando se ven en pantalla.
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .4 });
-    document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.playbackRate = Number(e.target.dataset.velocidad) || 1; e.target.play().catch(() => {}); } else e.target.pause(); }), { threshold: .4 });
+    document.querySelectorAll('video[data-auto]').forEach(v => { v.addEventListener('play', () => { v.playbackRate = Number(v.dataset.velocidad) || 1; }); io.observe(v); });
   }
   if (CFG.whatsapp) {
     document.querySelectorAll('[data-whatsapp]').forEach(el => { el.innerHTML = `<a href="https://wa.me/${CFG.whatsapp}">${CFG.whatsappTexto || '+' + CFG.whatsapp}</a>`; });
