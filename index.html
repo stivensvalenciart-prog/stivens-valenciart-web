@@ -26,6 +26,7 @@
 .marco-hero video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
 .marco-hero .rotulo { position: absolute; left: 22px; top: 22px; background: rgba(12,11,14,.72); }
 .marco-hero figcaption { margin-top: 10px; font: 400 12px/1.4 var(--f-mono); color: var(--ceniza); }
+.marco-hero figcaption a { color: var(--stencil); }
 @media (min-width: 861px) { .portada .envoltura { grid-template-columns: 1fr 1.05fr; } }
 @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } .marco-hero { order: 0; } }
 
@@ -386,14 +387,15 @@
     const fig = caja.closest('figure');
     caja.classList.add('con-video');
     fig.querySelector('.rotulo')?.remove();
-    fig.querySelector('figcaption').textContent = 'Mira el video: en 7 minutos te cuento de qué se trata el curso.';
+    const enlaceYT = yt ? `https://www.youtube.com/watch?v=${yt}` : v;
+    fig.querySelector('figcaption').innerHTML = `Mira el video: en 7 minutos te cuento de qué se trata el curso. <a href="${enlaceYT}" target="_blank" rel="noopener">¿No carga? Velo en YouTube</a>`;
     const boton = document.createElement('button');
     boton.className = 'play'; boton.type = 'button'; boton.setAttribute('aria-label', 'Reproducir el video de venta');
     caja.querySelector('span.play')?.replaceWith(boton);
     caja.addEventListener('click', () => {
       if (caja.querySelector('iframe, video')) return;
       caja.innerHTML = yt
-        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video de venta del curso" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+        ? `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0&playsinline=1${/^https?:/.test(location.origin) ? '&origin=' + encodeURIComponent(location.origin) : ''}" title="Video de venta del curso" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
         : `<video src="${v}" controls autoplay playsinline></video>`;
     });
   }
