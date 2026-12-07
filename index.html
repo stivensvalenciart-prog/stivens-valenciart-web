@@ -19,13 +19,16 @@
    COLOUR tinta #0c0b0e, carbón #141217, hueso #ede7df, acento stencil #a38cf7 (de la maqueta de Juan).
    TYPE   Bodoni Moda (títulos) + Manrope (texto) + IBM Plex Mono (etiquetas), las de la maqueta.
    LAYOUT computador: título y video lado a lado; celular: título, video, botón, y barra fija con el precio. */
-.aviso-sup { background: var(--stencil); color: var(--tinta); font: 600 13.5px/1.35 var(--f-texto); text-align: center; padding: 9px max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px)); }
-.aviso-sup span { opacity: .75; font-weight: 500; }
 .portada h1 { font-size: clamp(40px, 5.6vw, 78px); line-height: 1; }
 .marco-hero { position: relative; border: 1px solid var(--linea); background: var(--grafito); padding: 10px; }
 .marco-hero video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
 .marco-hero .rotulo { position: absolute; left: 22px; top: 22px; background: rgba(12,11,14,.72); }
 .marco-hero figcaption { margin-top: 10px; font: 400 12px/1.4 var(--f-mono); color: var(--ceniza); }
+.video-titulo { margin-bottom: 14px; display: grid; gap: 8px; }
+.video-titulo h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.05; margin: 0; }
+.video-titulo p:last-child { margin: 0; color: var(--ceniza); font-size: 15px; }
+.barra-movil.oculta { transform: translateY(110%); }
+.barra-movil { transition: transform .3s ease; }
 .marco-hero figcaption a { color: var(--stencil); }
 @media (min-width: 861px) { .portada .envoltura { grid-template-columns: 1fr 1.05fr; } }
 @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } .marco-hero { order: 0; } }
@@ -138,7 +141,6 @@
 .oferta-fondo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,9,12,.96) 35%, rgba(7,9,12,.75)), url("img/manga-negro.jpg") right center / cover; }
 .artista figure img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
 
-.aviso-sup b { font-weight: 800; }
 .cta-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
 .cta-linea span { font-size: 14px; color: var(--ceniza); }
 .cta-linea b { color: var(--hueso); font-size: 17px; }
@@ -150,7 +152,6 @@
 </head>
 <body>
 
-<div class="aviso-sup">Curso completo · <b>US$49</b> pago único · acceso de por vida</div>
 
 <header class="cabecera">
   <div class="envoltura">
@@ -178,9 +179,10 @@
           <a class="btn" href="#oferta">Quiero el curso</a>
           <a class="btn btn--linea" href="#contenido">Ver el contenido</a>
         </div>
-        <div class="fichas"><div class="ficha"><small>Módulos</small><b>6 + caso</b></div><div class="ficha"><small>Clases</small><b>2–4 h</b></div><div class="ficha"><small>Acceso</small><b>De por vida</b></div></div>
+        <div class="fichas"><div class="ficha"><small>Módulos</small><b>6 + caso</b></div><div class="ficha"><small>Acceso</small><b>De por vida</b></div></div>
       </div>
       <figure class="marco-hero" style="margin:0">
+        <div class="video-titulo"><p class="etiqueta">Mira esto primero</p><h2>Por qué tus mangas terminan <em>pareciendo un collage</em></h2><p>Dale play y míralo hasta el final: ahí te explico cómo lo resuelvo yo.</p></div>
         <div class="hero-foto"><img src="img/hero-charla.jpg" alt="Stivens dando una charla con micrófono frente a su logo"><span class="play" aria-hidden="true"></span></div>
         <span class="pendiente rotulo">Aquí va tu video de venta</span>
         <figcaption>Video de 4 a 7 minutos: gancho, historia, un paso del método y la oferta. Por grabar.</figcaption>
@@ -192,12 +194,12 @@
   <section class="banda banda--carbon" id="demo" aria-labelledby="t-demo">
     <div class="envoltura demo">
       <div class="comparador" id="comparador">
-        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="svg-antes"></svg>
+        <img class="foto-despues" src="img/manga-antes.jpg" alt="Ejemplo de manga armada pegando imágenes sueltas, sin composición">
         <img class="capa-despues foto-despues" src="img/manga-procreate.jpg" alt="Manga completa diseñada por Stivens en Procreate sobre un brazo 3D">
         <span class="divisor"></span>
-        <span class="lado lado--a">Referencias pegadas · esquema</span>
-        <span class="lado lado--b">Manga de Stivens</span>
-        <input type="range" id="corte" min="0" max="100" value="50" aria-label="Arrastra para comparar el antes y el después">
+        <span class="lado lado--a">Antes del curso</span>
+        <span class="lado lado--b">Después del curso</span>
+        <input type="range" id="corte" min="0" max="100" value="58" aria-label="Arrastra para comparar el antes y el después">
       </div>
       <div class="demo-texto">
         <p class="etiqueta">El problema</p>
@@ -208,7 +210,7 @@
           <li>Se ve bien en plano, pero pierde lectura en el brazo.</li>
           <li>Conectas todo con humo o fondos genéricos.</li>
         </ul>
-        <p class="nota-maqueta">Arrastra la barra. A la derecha, una manga real de Stivens en Procreate. <span class="pendiente">Falta el antes real</span> las referencias sueltas con que empezó esa misma manga.</p>
+        <p class="nota-maqueta">Arrastra la barra: a la izquierda, imágenes sueltas pegadas en el brazo; a la derecha, una manga de Stivens diseñada como una sola composición.</p>
         <div class="cta-linea"><a class="btn" href="#oferta">Quiero el curso</a><span><b>US$49</b> · pago único</span></div>
       </div>
     </div>
@@ -220,7 +222,7 @@
       <div class="cabeza-seccion">
         <p class="etiqueta">Contenido</p>
         <h2 id="t-contenido">Un método en <em>6 pasos</em></h2>
-        <p class="lead">Concepto, cuerpo, estructura, flujo, lectura y refinamiento: un módulo por paso, en 2 a 4 horas de clases grabadas. <span class="pendiente">Duraciones por definir</span></p>
+        <p class="lead">Concepto, cuerpo, estructura, flujo, lectura y refinamiento: un módulo por paso,.</p>
       </div>
       <div class="proceso">
         <figure><video src="video/proceso.mp4" poster="img/proceso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stivens tatuando un rostro a color"></video><figcaption>En la piel</figcaption></figure>
@@ -400,22 +402,18 @@
         : `<video src="${v}" controls autoplay playsinline preload="auto"${CFG.videoPortada ? ` poster="${CFG.videoPortada}"` : ''}></video>`;
     });
   }
+  // La barra con el precio (celular) aparece cuando la persona ya pasó el video.
+  const barra = document.querySelector('.barra-movil');
+  const marco = document.querySelector('.marco-hero');
+  if (barra && marco && 'IntersectionObserver' in window) {
+    barra.classList.add('oculta');
+    new IntersectionObserver(([e]) => {
+      barra.classList.toggle('oculta', e.isIntersecting || e.boundingClientRect.top > 0);
+    }).observe(marco);
+  }
   if (CFG.whatsapp) {
     document.querySelectorAll('[data-whatsapp]').forEach(el => { el.innerHTML = `<a href="https://wa.me/${CFG.whatsapp}">${CFG.whatsappTexto || '+' + CFG.whatsapp}</a>`; });
   }
-
-  // Esquema del brazo: antes (parches) y después (composición)
-  const brazo = 'M150 30 C205 18 250 40 258 96 L246 250 C243 276 238 290 232 306 L214 470 L168 470 L156 306 C148 288 144 270 144 250 L122 100 C120 62 130 38 150 30 Z';
-  const base = (id) => `<defs><clipPath id="${id}"><path d="${brazo}"/></clipPath></defs>` +
-    `<path d="${brazo}" fill="var(--carbon)" stroke="var(--linea)" stroke-width="1.5"/>`;
-  const etiqueta = (x, y, t, anc) => `<text x="${x}" y="${y}" text-anchor="${anc}" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--hueso)" style="paint-order:stroke;stroke:var(--grafito);stroke-width:4px">${t}</text>`;
-
-  const parches = [[140,60,46,40],[196,52,50,44],[150,118,44,48],[204,126,40,40],[158,190,52,40],[208,196,32,46],[162,256,40,40],[200,270,36,36],[170,330,40,40],[186,390,30,40]];
-  document.getElementById('svg-antes').innerHTML = base('ca') +
-    `<g clip-path="url(#ca)">` + parches.map(([x,y,w,h], i) =>
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${i % 2 ? '#5b5560' : '#6d6672'}" stroke="var(--tinta)" stroke-width="2"/>`).join('') +
-    `<path d="M140 108 q20 6 40 0 M150 178 q24 8 50 0 M160 244 q22 6 44 0" stroke="#8c8590" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></g>` +
-    etiqueta(112, 150, 'mismo peso', 'end') + etiqueta(112, 300, 'sin recorrido', 'end');
 
   const comp = document.getElementById('comparador');
   const corte = document.getElementById('corte');
