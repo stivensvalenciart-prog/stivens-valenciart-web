@@ -3,7 +3,7 @@ window.CONFIG = {
   // Enlace de pago de Hotmart del curso (US$97). Vacío = el botón avisa que falta.
   enlacePago: 'https://pay.hotmart.com/B108736578S',
   // Minutos del cronómetro del precio especial (por visitante).
-  minutosCronometro: 15,
+  minutosCronometro: 30,
   // Video de venta: archivo de la página (video/venta.mp4) o enlace de YouTube. Vacío = se ve la foto con el aviso.
   videoVenta: 'video/venta.mp4',
   videoPortada: 'img/venta-poster.jpg',            // imagen antes de tocar play

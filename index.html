@@ -302,8 +302,8 @@
           <p class="etiqueta" data-lanz hidden>Precio especial</p>
           <div class="monto"><s class="antes">US$120</s><b data-precio>US$97</b><span>Pago único</span></div>
           <div data-lanz hidden>
-            <p class="nota">Este precio especial dura 15 minutos. Después, el curso queda en US$120.</p>
-            <div class="cuenta"><div><b data-m>15</b><small>min</small></div><div><b data-s>00</b><small>seg</small></div></div>
+            <p class="nota">Este precio especial dura 30 minutos. Después, el curso queda en US$120.</p>
+            <div class="cuenta"><div><b data-m>30</b><small>min</small></div><div><b data-s>00</b><small>seg</small></div></div>
           </div>
           <ul class="incluye">
             <li>5 módulos y 20 clases en video</li>
@@ -363,7 +363,7 @@
 </footer>
 
 <div class="barra-movil" aria-label="Precio y compra">
-  <div><b data-precio>US$97</b><small><s>US$120</s> <span data-lanz hidden>· quedan <span data-reloj>15:00</span></span></small></div>
+  <div><b data-precio>US$97</b><small><s>US$120</s> <span data-lanz hidden>· quedan <span data-reloj>30:00</span></span></small></div>
   <a class="btn btn--chico" href="#oferta">Quiero el curso</a>
 </div>
 
@@ -385,7 +385,7 @@
 
   // Cronómetro por visitante: empieza en su primera visita (se guarda en su navegador).
   // Muestra US$120 tachado y US$97; al llegar a cero se oculta el cronómetro y el precio sigue en US$97.
-  const MIN = CFG.minutosCronometro || 15;
+  const MIN = CFG.minutosCronometro || 30;
   const dos = n => String(n).padStart(2, '0');
   const todos = sel => document.querySelectorAll(sel);
   const CLAVE = 'sv-crono-inicio';
